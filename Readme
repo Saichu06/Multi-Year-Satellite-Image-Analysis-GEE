@@ -1,0 +1,130 @@
+# 🌍 Multi-Year Satellite Image Analysis using Google Earth Engine (GEE)
+
+## 📌 Overview
+
+This project focuses on analyzing multi-year satellite imagery (2021–2025) using **Google Earth Engine (GEE)** and **Python**. The objective is to study environmental changes such as water body variation and vegetation trends using spectral indices like **NDWI** and **NDVI**.
+
+---
+
+## 🎯 Objectives
+
+* Learn satellite image processing using Google Earth Engine
+* Analyze Sentinel-2 imagery over multiple years (2021–2025)
+* Detect water bodies using **NDWI**
+* Analyze vegetation changes using **NDVI**
+* Perform temporal change detection and statistical analysis
+
+---
+
+## 🛰️ Dataset Used
+
+* **Sentinel-2 Surface Reflectance (COPERNICUS/S2_SR_HARMONIZED)**
+* Provided by the European Space Agency (ESA)
+* Spatial resolution: 10m, 20m, 60m
+* Revisit time: 5 days
+
+---
+
+## ⚙️ Tools & Technologies
+
+* Google Earth Engine (GEE)
+* Python (Google Colab)
+* Rasterio
+* NumPy
+* Matplotlib
+
+---
+
+## 🔬 Methodology
+
+### 1. Data Collection (GEE)
+
+* Selected study area (Chennai, India)
+* Filtered images by:
+
+  * Date (2021–2025)
+  * Cloud cover (<10%)
+* Applied mosaic for cloud-free composite
+
+### 2. Image Processing
+
+* Selected bands: B2, B3, B4, B8
+* Applied scaling factor (÷10000)
+* Exported GeoTIFF files
+
+### 3. Spectral Index Calculation
+
+**NDWI (Water Detection):**
+[
+NDWI = \frac{Green - NIR}{Green + NIR}
+]
+
+**NDVI (Vegetation Analysis):**
+[
+NDVI = \frac{NIR - Red}{NIR + Red}
+]
+
+### 4. Change Detection
+
+* Compared NDWI values between 2021 and 2025
+* Generated difference maps
+* Calculated water body area using thresholding
+
+---
+
+## 📊 Results
+
+| Year | Water Area (km²) | Change vs 2021 (%) |
+| ---- | ---------------- | ------------------ |
+| 2021 | 10.70            | Baseline           |
+| 2022 | 16.06            | +50.1%             |
+| 2023 | 15.67            | +46.5%             |
+| 2024 | 13.06            | +22.1%             |
+| 2025 | 6.28             | -41.3%             |
+
+📉 The results indicate a significant **decrease (~41.3%) in water bodies** from 2021 to 2025.
+
+---
+
+## 🖼️ Outputs
+
+* NDWI maps (2021–2025)
+* NDVI maps
+* Change detection map (2021 vs 2025)
+* Statistical analysis table
+
+---
+
+## 📍 Study Area
+
+* Chennai, Tamil Nadu, India
+* Coastal urban region with rapid development
+* Includes lakes, rivers, and urban infrastructure
+
+---
+
+## 📚 References
+
+* Google Earth Engine: https://earthengine.google.com
+* Sentinel-2 Dataset: https://developers.google.com/earth-engine/datasets
+* Rasterio Documentation: https://rasterio.readthedocs.io
+* McFeeters (1996) – NDWI
+* Tucker (1979) – NDVI
+
+---
+
+## 👤 Author
+
+**A S Saicharan**
+SRM Institute of Science and Technology
+Department of Computing Technologies
+
+---
+
+## 🚀 Future Work
+
+* Monthly/seasonal analysis
+* Higher resolution datasets
+* Machine learning-based land classification
+
+---
